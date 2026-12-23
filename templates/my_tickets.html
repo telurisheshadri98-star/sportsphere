@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}My Tickets — SportSphere{% endblock %}
+
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;">
+  <div>
+    <h1 style="font-family:'Space Grotesk',sans-serif;font-size:1.75rem;">My Digital E-Tickets</h1>
+    <p class="muted" style="font-size:0.9rem;">All passes stored in DynamoDB with instant QR gate verification.</p>
+  </div>
+  <a href="{{ url_for('events') }}" class="btn btn-primary">+ Book Another Event</a>
+</div>
+
+<div class="grid-2">
+  {% for b in bookings %}
+  <article class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+      <span class="mono" style="color:var(--lime);font-weight:700;">{{ b.ticket_code }}</span>
+      {% if b.status == 'CONFIRMED' %}
+        <span class="badge badge-ok">CONFIRMED</span>
+      {% else %}
+        <span class="badge badge-live">{{ b.status }}</span>
+      {% endif %}
+    </div>
+
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:1.15rem;margin-bottom:6px;">{{ b.event_title }}</h2>
+    <p class="muted" style="font-size:0.84rem;margin-bottom:12px;">
+      {{ b.venue }}<br />
+      {{ b.event_date }} • {{ b.event_time }}<br />
+      <strong>{{ b.quantity }} × {{ b.tier_name }}</strong> • Total ₹{{ b.total_amount | int }}
+    </p>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="{{ url_for('ticket_pass', booking_id=b.booking_id) }}" class="btn btn-primary btn-sm">Open QR Pass</a>
+      {% if b.status == 'CONFIRMED' %}
+      <form method="POST" action="{{ url_for('cancel_ticket', booking_id=b.booking_id) }}" onsubmit="return confirm('Cancel this ticket and release seats back to DynamoDB?');">
+        <button type="submit" class="btn btn-danger btn-sm">Cancel Ticket</button>
+      </form>
+      {% endif %}
+    </div>
+  </article>
+  {% else %}
+  <div class="card" style="grid-column:1/-1;text-align:center;padding:34px;">
+    <h3>You haven't booked any tickets yet</h3>
+    <p class="muted" style="margin:8px 0 16px;">Browse live matches and reserve your stadium pass in seconds.</p>
+    <a href="{{ url_for('events') }}" class="btn btn-primary">Explore Sports Events</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
