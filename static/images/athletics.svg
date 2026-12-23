@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="800" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#091529"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="track" x1="0" y1="230" x2="0" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#be123c"/>
+      <stop offset="100%" stop-color="#881337"/>
+    </linearGradient>
+    <radialGradient id="flare" cx="50%" cy="25%" r="55%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#sky)"/>
+  <rect width="800" height="300" fill="url(#flare)"/>
+  <!-- Stadium Roof & Floodlights -->
+  <path d="M0 160 Q400 75 800 160 L800 230 L0 230 Z" fill="#0f172a" opacity="0.85"/>
+  <circle cx="170" cy="70" r="14" fill="#fde68a" opacity="0.9"/>
+  <circle cx="400" cy="52" r="18" fill="#fef08a" opacity="0.95"/>
+  <circle cx="630" cy="70" r="14" fill="#fde68a" opacity="0.9"/>
+  <!-- Running Track Lanes -->
+  <polygon points="90,230 710,230 800,450 0,450" fill="url(#track)"/>
+  <line x1="160" y1="230" x2="95" y2="450" stroke="#f8fafc" stroke-width="3" opacity="0.7"/>
+  <line x1="250" y1="230" x2="215" y2="450" stroke="#f8fafc" stroke-width="3" opacity="0.7"/>
+  <line x1="345" y1="230" x2="340" y2="450" stroke="#f8fafc" stroke-width="3" opacity="0.7"/>
+  <line x1="455" y1="230" x2="460" y2="450" stroke="#f8fafc" stroke-width="3" opacity="0.7"/>
+  <line x1="550" y1="230" x2="585" y2="450" stroke="#f8fafc" stroke-width="3" opacity="0.7"/>
+  <line x1="640" y1="230" x2="705" y2="450" stroke="#f8fafc" stroke-width="3" opacity="0.7"/>
+  <!-- Finish Line -->
+  <line x1="45" y1="355" x2="755" y2="355" stroke="#a3e635" stroke-width="5" stroke-dasharray="14 8"/>
+  <!-- Sprinters -->
+  <g fill="#070b12" stroke="#a3e635" stroke-width="2.5">
+    <circle cx="395" cy="248" r="14"/>
+    <path d="M380 266 L414 266 L424 316 L404 318 L398 290 L382 325 L364 318 Z"/>
+    <circle cx="515" cy="260" r="12"/>
+    <path d="M502 276 L530 276 L538 320 L520 322 L514 298 L500 328 L486 322 Z"/>
+    <circle cx="285" cy="262" r="12"/>
+    <path d="M272 278 L300 278 L308 322 L290 324 L284 300 L270 330 L256 324 Z"/>
+  </g>
+</svg>
