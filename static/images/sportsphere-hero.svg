@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="640" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#091020"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a3e635"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="240" rx="20" fill="url(#bgGrad)" stroke="rgba(163,230,53,0.28)" stroke-width="2"/>
+  <ellipse cx="320" cy="145" rx="230" ry="62" stroke="#22d3ee" stroke-opacity="0.25" stroke-width="2"/>
+  <ellipse cx="320" cy="145" rx="165" ry="42" stroke="#a3e635" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="6 6"/>
+  <line x1="320" y1="83" x2="320" y2="207" stroke="#22d3ee" stroke-opacity="0.25" stroke-width="2"/>
+  <circle cx="320" cy="145" r="22" stroke="#a3e635" stroke-width="2.5" fill="rgba(163,230,53,0.08)"/>
+  <circle cx="155" cy="90" r="8" fill="#a3e635"/>
+  <circle cx="485" cy="90" r="8" fill="#22d3ee"/>
+  <path d="M155 90 L320 145 L485 90" stroke="url(#accent)" stroke-width="2" stroke-dasharray="4 4"/>
+  <rect x="44" y="28" width="142" height="32" rx="16" fill="rgba(163,230,53,0.14)" stroke="rgba(163,230,53,0.45)"/>
+  <text x="115" y="49" text-anchor="middle" fill="#a3e635" font-family="Arial, sans-serif" font-size="12" font-weight="700">AWS EC2 • DYNAMODB</text>
+  <rect x="454" y="28" width="142" height="32" rx="16" fill="rgba(34,211,238,0.14)" stroke="rgba(34,211,238,0.45)"/>
+  <text x="525" y="49" text-anchor="middle" fill="#22d3ee" font-family="Arial, sans-serif" font-size="12" font-weight="700">AMAZON SNS ALERTS</text>
+  <text x="320" y="226" text-anchor="middle" fill="#94a3b8" font-family="Arial, sans-serif" font-size="11" font-weight="600">REAL-TIME CLOUD STADIUM TELEMETRY &amp; ATOMIC TICKETING</text>
+</svg>
