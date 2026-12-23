@@ -10,7 +10,26 @@ Traditional sports event ticketing and stadium management workflows suffer from 
 
 ---
 
-## 3. Key Features
+## 3. Screenshots
+
+### Login-First Portal (`/`)
+![SportSphere Login Portal](screenshots/login.png)
+
+### Live & Upcoming Sports Events with Stadium Photos (`/events`)
+![SportSphere Events Storefront](screenshots/events.png)
+
+### Ticket Tier Selection & Atomic Booking (`/book/<event_id>`)
+![SportSphere Ticket Booking](screenshots/booking.png)
+
+### Digital QR E-Ticket Pass (`/ticket/<booking_id>`)
+![SportSphere QR E-Ticket Pass](screenshots/ticket.png)
+
+### Administrator Cloud Control Center (`/admin`)
+![SportSphere Admin Console](screenshots/admin.png)
+
+---
+
+## 4. Key Features
 - **Login-First Security Gate (`/`, `/login`, `/register`)**: Role-based authentication using Werkzeug password hashing and signed Flask sessions, plus 1-tap Demo Access for rapid evaluation.
 - **Attendee Storefront & Booking (`/events`, `/book/<event_id>`, `/my-tickets`, `/ticket/<booking_id>`)**:
   - Searchable, sport-filterable event catalog (`Cricket`, `Football`, `Basketball`, `Badminton`, `Tennis`, `Athletics`).
