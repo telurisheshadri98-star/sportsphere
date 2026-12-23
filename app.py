@@ -1016,7 +1016,21 @@ def generate_qr_matrix(seed_text: str, size: int = 21) -> list[list[int]]:
     return matrix
 
 
-app.jinja_env.globals.update(generate_qr_matrix=generate_qr_matrix)
+def sport_image_filename(sport: str) -> str:
+    """Resolve the matching sport photo inside static/images/ with safe fallback."""
+    slug = "".join(ch for ch in sport.lower().strip() if ch.isalnum())
+    for ext in ("jpg", "jpeg", "png", "webp", "svg"):
+        candidate = f"{slug}.{ext}"
+        full_path = os.path.join(BASE_DIR, "static", "images", candidate)
+        if os.path.exists(full_path):
+            return f"images/{candidate}"
+    return "images/sportsphere-hero.svg"
+
+
+app.jinja_env.globals.update(
+    generate_qr_matrix=generate_qr_matrix,
+    sport_image_filename=sport_image_filename,
+)
 
 
 @app.before_request
