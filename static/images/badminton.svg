@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06222e"/>
+      <stop offset="55%" stop-color="#0a1628"/>
+      <stop offset="100%" stop-color="#070b12"/>
+    </linearGradient>
+    <radialGradient id="spot1" cx="50%" cy="15%" r="60%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="court" x1="0" y1="220" x2="0" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#047857"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="300" fill="url(#spot1)"/>
+  <!-- Stadium Lights -->
+  <circle cx="220" cy="48" r="14" fill="#67e8f9" opacity="0.8"/>
+  <circle cx="400" cy="36" r="18" fill="#a3e635" opacity="0.85"/>
+  <circle cx="580" cy="48" r="14" fill="#67e8f9" opacity="0.8"/>
+  <!-- Badminton Court Perspective -->
+  <polygon points="150,245 650,245 770,450 30,450" fill="url(#court)" stroke="#a7f3d0" stroke-width="3"/>
+  <line x1="400" y1="245" x2="400" y2="450" stroke="#ecfdf5" stroke-width="2" opacity="0.75"/>
+  <line x1="115" y1="315" x2="685" y2="315" stroke="#ecfdf5" stroke-width="2" opacity="0.75"/>
+  <line x1="75" y1="385" x2="725" y2="385" stroke="#ecfdf5" stroke-width="2" opacity="0.75"/>
+  <!-- Center Net -->
+  <rect x="135" y="195" width="530" height="48" fill="rgba(255,255,255,0.12)" stroke="#e2e8f0" stroke-width="2"/>
+  <line x1="135" y1="195" x2="665" y2="195" stroke="#ffffff" stroke-width="4"/>
+  <!-- Shuttlecock & Racket Arc -->
+  <path d="M250 155 Q400 70 555 170" stroke="#a3e635" stroke-width="3" stroke-dasharray="8 8"/>
+  <g transform="translate(545,155) rotate(28)">
+    <polygon points="0,0 -14,-24 14,-24" fill="#f8fafc" stroke="#22d3ee" stroke-width="2"/>
+    <circle cx="0" cy="4" r="6" fill="#a3e635"/>
+  </g>
+  <!-- Player Silhouette -->
+  <g fill="#0f172a" stroke="#22d3ee" stroke-width="2">
+    <circle cx="240" cy="185" r="14"/>
+    <path d="M224 204 L256 204 L268 268 L248 268 L240 235 L230 268 L212 268 Z"/>
+    <line x1="252" y1="210" x2="292" y2="165" stroke="#a3e635" stroke-width="4"/>
+    <ellipse cx="305" cy="152" rx="18" ry="24" transform="rotate(35 305 152)" fill="rgba(163,230,53,0.18)" stroke="#a3e635" stroke-width="3"/>
+  </g>
+</svg>
