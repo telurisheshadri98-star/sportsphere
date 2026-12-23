@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Book Tickets: {{ event.title }} — SportSphere{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:14px;">
+  <a href="{{ url_for('events') }}" class="btn btn-secondary btn-sm">← Back to Events</a>
+</div>
+
+<div class="grid-2" style="align-items:start;">
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <span class="sport-tag">{{ event.sport }}</span>
+      {% if event.status == 'LIVE NOW' %}
+        <span class="badge badge-live"><span class="pulse-dot"></span> LIVE NOW</span>
+      {% else %}
+        <span class="badge badge-upcoming">{{ event.status }}</span>
+      {% endif %}
+    </div>
+
+    <h1 style="font-family:'Space Grotesk',sans-serif;font-size:1.55rem;margin-bottom:8px;">{{ event.title }}</h1>
+    <p class="muted" style="font-size:0.9rem;margin-bottom:14px;">{{ event.description }}</p>
+
+    <div style="display:grid;gap:8px;padding:14px;border-radius:12px;background:#091020;border:1px solid var(--border);font-size:0.88rem;">
+      <div><span class="muted">Venue:</span> <strong>{{ event.venue }}, {{ event.city }}</strong></div>
+      <div><span class="muted">Date &amp; Time:</span> <strong>{{ event.event_date }} • {{ event.event_time }}</strong></div>
+      <div><span class="muted">Organizer:</span> <strong>{{ event.organizer_name }}</strong></div>
+      <div><span class="muted">Live Feed:</span> <span class="mono" style="color:var(--lime);">{{ event.live_score }}</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:1.3rem;margin-bottom:4px;">Select Seats &amp; Confirm Booking</h2>
+    <p class="muted" style="font-size:0.84rem;margin-bottom:16px;">Atomic DynamoDB seat reservation + instant Amazon SNS confirmation.</p>
+
+    <form method="POST" action="{{ url_for('book_event', event_id=event.event_id) }}">
+      <label style="display:block;margin-bottom:8px;">1. Choose Ticket Tier</label>
+      {% for tier in event.tiers %}
+      <label class="tier-card">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <input
+            type="radio"
+            name="tier_id"
+            value="{{ tier.id }}"
+            data-price="{{ tier.price }}"
+            data-name="{{ tier.name }}"
+            data-available="{{ tier.available }}"
+            onchange="updateBookingTotal()"
+            {% if loop.first %}checked{% endif %}
+            {% if tier.available <= 0 %}disabled{% endif %}
+          />
+          <div>
+            <strong style="display:block;color:var(--text);">{{ tier.name }}</strong>
+            <span class="muted" style="font-size:0.78rem;">{{ tier.available }} of {{ tier.total }} seats available</span>
+          </div>
+        </div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;color:var(--lime);">
+          ₹{{ tier.price }}
+        </div>
+      </label>
+      {% endfor %}
+
+      <div class="grid-2" style="gap:12px;margin-top:14px;">
+        <div class="form-group">
+          <label for="qty-input">2. Number of Tickets (Max 10)</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" class="btn btn-secondary" onclick="stepQty(-1)">−</button>
+            <input id="qty-input" type="number" name="quantity" value="1" min="1" max="10" style="text-align:center;" oninput="updateBookingTotal()" />
+            <button type="button" class="btn btn-secondary" onclick="stepQty(1)">+</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="contact-phone">3. Mobile for SNS E-Ticket Alert</label>
+          <input id="contact-phone" type="text" name="contact_phone" value="{{ g.user.phone }}" required />
+        </div>
+      </div>
+
+      <div style="padding:14px;border-radius:12px;background:#091020;border:1px solid var(--border-bright);display:flex;justify-content:space-between;align-items:center;margin:12px 0 16px;">
+        <div>
+          <div class="muted" style="font-size:0.76rem;">Booking Summary</div>
+          <div id="booking-summary-line" style="font-size:0.88rem;font-weight:600;">1 × Ticket</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="muted" style="font-size:0.74rem;">Total Payable</div>
+          <div id="booking-total" class="kpi-value" style="font-size:1.5rem;">₹0</div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Confirm &amp; Issue Digital E-Ticket</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
