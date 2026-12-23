@@ -482,12 +482,77 @@ textarea:focus {
   flex-direction: column;
   justify-content: space-between;
   gap: 14px;
+  overflow: hidden;
+  padding: 0;
   transition: transform 0.18s ease, border-color 0.18s ease;
 }
 
 .event-card:hover {
   transform: translateY(-2px);
   border-color: var(--border-bright);
+}
+
+.event-photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #091020;
+  border-bottom: 1px solid var(--border);
+}
+
+.event-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.event-card:hover .event-photo {
+  transform: scale(1.04);
+}
+
+.event-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 11, 18, 0.15) 0%, rgba(7, 11, 18, 0.72) 100%);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 12px 14px;
+}
+
+.event-body {
+  padding: 0 20px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  flex: 1;
+}
+
+.sport-pill-photo {
+  background: rgba(7, 11, 18, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  color: var(--cyan);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.book-hero-photo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+  display: block;
 }
 
 .event-top {
