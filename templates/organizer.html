@@ -6,7 +6,7 @@
   <div>
     <span class="badge badge-upcoming">Organizer Role Interface</span>
     <h1 style="font-family:'Space Grotesk',sans-serif;font-size:1.75rem;margin-top:6px;">Organizer Event &amp; Telemetry Studio</h1>
-    <p class="muted" style="font-size:0.9rem;">Create events, push live match scores, monitor seat velocity, and trigger Amazon SNS fan alerts.</p>
+    <p class="muted" style="font-size:0.9rem;">Create events, update live match scores via REST API, monitor seat velocity, and trigger Amazon SNS fan alerts.</p>
   </div>
   <a href="{{ url_for('events') }}" class="btn btn-secondary">Preview Public Storefront</a>
 </div>
@@ -122,12 +122,12 @@
           <th>Event</th>
           <th>Date &amp; Venue</th>
           <th>Seats Sold</th>
-          <th>Update Live Status &amp; Score</th>
+          <th>Update Live Status &amp; Score (REST API)</th>
         </tr>
       </thead>
       <tbody>
         {% for e in events %}
-        <tr>
+        <tr id="org-row-{{ e.event_id }}">
           <td>
             <strong>{{ e.title }}</strong><br />
             <span class="sport-tag">{{ e.sport }}</span>
@@ -137,15 +137,16 @@
             <strong>{{ e.sold_seats }} / {{ e.total_seats }}</strong> ({{ e.fill_pct }}%)
           </td>
           <td>
-            <form method="POST" action="{{ url_for('api_update_telemetry', event_id=e.event_id) }}" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-              <select name="status" style="width:130px;padding:7px;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <select id="status-input-{{ e.event_id }}" style="width:130px;padding:7px;">
                 <option value="UPCOMING" {% if e.status == 'UPCOMING' %}selected{% endif %}>UPCOMING</option>
                 <option value="LIVE NOW" {% if e.status == 'LIVE NOW' %}selected{% endif %}>LIVE NOW</option>
                 <option value="COMPLETED" {% if e.status == 'COMPLETED' %}selected{% endif %}>COMPLETED</option>
               </select>
-              <input type="text" name="live_score" value="{{ e.live_score }}" style="width:220px;padding:7px;" />
-              <button type="submit" class="btn btn-secondary btn-sm">Push Update</button>
-            </form>
+              <input id="score-input-{{ e.event_id }}" type="text" value="{{ e.live_score }}" style="width:210px;padding:7px;" />
+              <button type="button" class="btn btn-secondary btn-sm" onclick="updateEventTelemetry('{{ e.event_id }}', this)">Push Update</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteOrganizerEvent('{{ e.event_id }}', '{{ e.title | replace("'", "") }}')">Delete</button>
+            </div>
           </td>
         </tr>
         {% endfor %}
