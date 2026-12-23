@@ -10,7 +10,7 @@
   <header class="navbar">
     <div class="container nav-inner">
       <a class="brand" href="{{ url_for('index') }}">
-        <span class="brand-mark">SS</span>
+        <img src="{{ url_for('static', filename='images/stadium-badge.svg') }}" alt="SportSphere Logo" width="36" height="36" style="border-radius:10px;" />
         <span>
           SportSphere
           <span class="brand-sub">AWS EC2 • DynamoDB • SNS</span>
@@ -63,6 +63,6 @@
     </div>
   </footer>
 
-  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
 </html>
