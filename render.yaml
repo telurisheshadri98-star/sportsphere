@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: sportsphere
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 2 -b 0.0.0.0:$PORT app:app
+    envVars:
+      - key: AWS_MODE
+        value: sandbox
+      - key: AWS_REGION
+        value: ap-south-1
