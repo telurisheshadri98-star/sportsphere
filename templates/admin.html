@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Admin Control Center — SportSphere{% endblock %}
+
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;">
+  <div>
+    <span class="badge badge-live">Administrator Control Plane</span>
+    <h1 style="font-family:'Space Grotesk',sans-serif;font-size:1.75rem;margin-top:6px;">Cloud Infrastructure &amp; Governance Console</h1>
+    <p class="muted" style="font-size:0.9rem;">Monitor AWS EC2 / DynamoDB / SNS telemetry, moderate events, and govern user access.</p>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a href="{{ url_for('organizer_dashboard') }}" class="btn btn-secondary">Organizer Studio</a>
+    <a href="{{ url_for('events') }}" class="btn btn-primary">Browse Events</a>
+  </div>
+</div>
+
+<div class="grid-4" style="margin-bottom:20px;">
+  <div class="card"><div class="muted" style="font-size:0.78rem;">Platform Revenue</div><div class="kpi-value">₹{{ metrics.total_revenue }}</div></div>
+  <div class="card"><div class="muted" style="font-size:0.78rem;">Confirmed Bookings</div><div class="kpi-value">{{ metrics.total_bookings }}</div></div>
+  <div class="card"><div class="muted" style="font-size:0.78rem;">Registered Users</div><div class="kpi-value">{{ metrics.users_count }}</div></div>
+  <div class="card"><div class="muted" style="font-size:0.78rem;">SNS Notifications</div><div class="kpi-value">{{ metrics.sns_count }}</div></div>
+</div>
+
+<div class="grid-2" style="margin-bottom:20px;align-items:start;">
+  <section class="card">
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:1.2rem;margin-bottom:10px;">AWS Cloud Telemetry</h2>
+    <div style="display:grid;gap:8px;font-size:0.86rem;">
+      <div><span class="muted">Execution Mode:</span> <strong style="color:var(--lime);">{{ g.cloud_status.mode }}</strong></div>
+      <div><span class="muted">AWS Region:</span> <strong class="mono">{{ g.cloud_status.region }}</strong></div>
+      <div><span class="muted">SNS Topic ARN:</span> <span class="mono" style="font-size:0.76rem;color:var(--cyan);">{{ g.cloud_status.sns_topic_arn }}</span></div>
+    </div>
+    <div style="margin-top:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
+      {% for tbl, cnt in g.cloud_status.tables.items() %}
+      <div style="padding:10px;border-radius:10px;background:#091020;border:1px solid var(--border);">
+        <div class="mono muted" style="font-size:0.72rem;">{{ tbl }}</div>
+        <div style="font-weight:700;font-size:1.1rem;">{{ cnt }} items</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:1.2rem;margin-bottom:10px;">User Role Governance</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Name &amp; Email</th><th>Role</th><th>Change</th></tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+          <tr>
+            <td><strong>{{ u.name }}</strong><br /><span class="muted mono" style="font-size:0.74rem;">{{ u.email }}</span></td>
+            <td><span class="role-pill">{{ u.role }}</span></td>
+            <td>
+              <form method="POST" action="{{ url_for('api_admin_user_role', user_id=u.user_id) }}" style="display:flex;gap:6px;">
+                <select name="role" style="padding:6px;width:115px;">
+                  <option value="attendee" {% if u.role=='attendee' %}selected{% endif %}>attendee</option>
+                  <option value="organizer" {% if u.role=='organizer' %}selected{% endif %}>organizer</option>
+                  <option value="admin" {% if u.role=='admin' %}selected{% endif %}>admin</option>
+                </select>
+                <button type="submit" class="btn btn-secondary btn-sm">Save</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<section class="card" style="margin-bottom:20px;">
+  <h2 style="font-family:'Space Grotesk',sans-serif;font-size:1.2rem;margin-bottom:10px;">Event Moderation &amp; Capacity</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Event</th><th>Organizer</th><th>Status</th><th>Capacity</th><th>Control</th></tr>
+      </thead>
+      <tbody>
+        {% for e in events %}
+        <tr>
+          <td><strong>{{ e.title }}</strong><br /><span class="muted">{{ e.sport }} • {{ e.city }}</span></td>
+          <td>{{ e.organizer_name }}</td>
+          <td><span class="badge {% if e.status=='SUSPENDED' %}badge-live{% else %}badge-ok{% endif %}">{{ e.status }}</span></td>
+          <td>{{ e.sold_seats }} / {{ e.total_seats }} ({{ e.fill_pct }}%)</td>
+          <td>
+            <form method="POST" action="{{ url_for('api_admin_toggle_event', event_id=e.event_id) }}">
+              <button type="submit" class="btn {% if e.status=='SUSPENDED' %}btn-primary{% else %}btn-danger{% endif %} btn-sm">
+                {% if e.status == 'SUSPENDED' %}Restore Event{% else %}Suspend Event{% endif %}
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2 style="font-family:'Space Grotesk',sans-serif;font-size:1.2rem;margin-bottom:10px;">Amazon SNS Audit Log</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Message ID</th><th>Subject</th><th>Recipient</th><th>Channel</th><th>Status</th><th>Timestamp</th></tr>
+      </thead>
+      <tbody>
+        {% for log in sns_logs %}
+        <tr>
+          <td class="mono" style="font-size:0.75rem;">{{ log.message_id }}</td>
+          <td><strong>{{ log.subject }}</strong><br /><span class="muted">{{ log.message }}</span></td>
+          <td class="mono" style="font-size:0.75rem;">{{ log.recipient }}</td>
+          <td>{{ log.channel }}</td>
+          <td><span class="badge badge-ok">{{ log.delivery_status }}</span></td>
+          <td class="mono" style="font-size:0.74rem;">{{ log.timestamp }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
