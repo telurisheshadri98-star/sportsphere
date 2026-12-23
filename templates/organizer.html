@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block title %}Organizer Studio — SportSphere{% endblock %}
+
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;">
+  <div>
+    <span class="badge badge-upcoming">Organizer Role Interface</span>
+    <h1 style="font-family:'Space Grotesk',sans-serif;font-size:1.75rem;margin-top:6px;">Organizer Event &amp; Telemetry Studio</h1>
+    <p class="muted" style="font-size:0.9rem;">Create events, push live match scores, monitor seat velocity, and trigger Amazon SNS fan alerts.</p>
+  </div>
+  <a href="{{ url_for('events') }}" class="btn btn-secondary">Preview Public Storefront</a>
+</div>
+
+<div class="grid-4" style="margin-bottom:20px;">
+  <div class="card"><div class="muted" style="font-size:0.78rem;">Active Events</div><div class="kpi-value">{{ metrics.total_events }}</div></div>
+  <div class="card"><div class="muted" style="font-size:0.78rem;">Tickets Sold</div><div class="kpi-value">{{ metrics.tickets_sold }}</div></div>
+  <div class="card"><div class="muted" style="font-size:0.78rem;">Gross Revenue</div><div class="kpi-value">₹{{ metrics.total_revenue }}</div></div>
+  <div class="card"><div class="muted" style="font-size:0.78rem;">Seat Occupancy</div><div class="kpi-value">{{ metrics.occupancy_pct }}%</div></div>
+</div>
+
+<div class="grid-2" style="align-items:start;margin-bottom:22px;">
+  <section class="card">
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:1.25rem;margin-bottom:12px;">Create New Sports Event</h2>
+    <form method="POST" action="{{ url_for('organizer_dashboard') }}">
+      <div class="form-group">
+        <label>Event Title</label>
+        <input type="text" name="title" placeholder="e.g. Champions Trophy Semifinal" required />
+      </div>
+      <div class="grid-2" style="gap:10px;">
+        <div class="form-group">
+          <label>Sport Category</label>
+          <select name="sport">
+            <option>Cricket</option>
+            <option>Football</option>
+            <option>Basketball</option>
+            <option>Badminton</option>
+            <option>Tennis</option>
+            <option>Athletics</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Initial Status</label>
+          <select name="status">
+            <option value="UPCOMING">UPCOMING</option>
+            <option value="LIVE NOW">LIVE NOW</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2" style="gap:10px;">
+        <div class="form-group">
+          <label>Stadium / Arena</label>
+          <input type="text" name="venue" placeholder="Narendra Modi Stadium" required />
+        </div>
+        <div class="form-group">
+          <label>City</label>
+          <input type="text" name="city" placeholder="Ahmedabad" required />
+        </div>
+      </div>
+      <div class="grid-2" style="gap:10px;">
+        <div class="form-group">
+          <label>Event Date</label>
+          <input type="date" name="event_date" value="2027-01-20" required />
+        </div>
+        <div class="form-group">
+          <label>Start Time</label>
+          <input type="text" name="event_time" value="19:30 IST" required />
+        </div>
+      </div>
+      <div class="grid-3" style="gap:8px;">
+        <div class="form-group"><label>VIP ₹ / Seats</label><input type="number" name="vip_price" value="2499" /><input type="number" name="vip_seats" value="50" style="margin-top:4px;" /></div>
+        <div class="form-group"><label>Prem ₹ / Seats</label><input type="number" name="prem_price" value="999" /><input type="number" name="prem_seats" value="200" style="margin-top:4px;" /></div>
+        <div class="form-group"><label>Gen ₹ / Seats</label><input type="number" name="gen_price" value="449" /><input type="number" name="gen_seats" value="400" style="margin-top:4px;" /></div>
+      </div>
+      <div class="form-group">
+        <label>Event Summary</label>
+        <textarea name="description" rows="2" placeholder="Highlight match details, entry gates, and hospitality options..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Publish Event to DynamoDB</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:1.25rem;margin-bottom:6px;">Amazon SNS Fan Broadcast</h2>
+    <p class="muted" style="font-size:0.84rem;margin-bottom:14px;">Publish real-time gate updates, schedule changes, or score alerts to subscribed attendees.</p>
+    <form method="POST" action="{{ url_for('api_publish_sns') }}">
+      <div class="form-group">
+        <label>Alert Subject</label>
+        <input type="text" name="subject" placeholder="e.g. Gate 3 Fast-Track QR Lane Open" required />
+      </div>
+      <div class="form-group">
+        <label>Target Stakeholder</label>
+        <select name="target_role">
+          <option value="attendee">All Attendees</option>
+          <option value="organizer">Organizers &amp; Staff</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Broadcast Message</label>
+        <textarea name="message" rows="3" placeholder="Enter real-time alert message..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Publish to Amazon SNS Topic</button>
+    </form>
+
+    <div style="margin-top:18px;border-top:1px solid var(--border);padding-top:14px;">
+      <h3 style="font-size:0.95rem;margin-bottom:8px;">Recent SNS Dispatches</h3>
+      {% for log in sns_logs[:4] %}
+        <div style="padding:8px 10px;border-radius:8px;background:#091020;margin-bottom:6px;font-size:0.8rem;">
+          <strong style="color:var(--cyan);">{{ log.subject }}</strong>
+          <div class="muted">{{ log.message }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+<section class="card">
+  <h2 style="font-family:'Space Grotesk',sans-serif;font-size:1.25rem;margin-bottom:12px;">Live Match Telemetry &amp; Inventory Control</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Event</th>
+          <th>Date &amp; Venue</th>
+          <th>Seats Sold</th>
+          <th>Update Live Status &amp; Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in events %}
+        <tr>
+          <td>
+            <strong>{{ e.title }}</strong><br />
+            <span class="sport-tag">{{ e.sport }}</span>
+          </td>
+          <td class="muted">{{ e.event_date }}<br />{{ e.venue }}, {{ e.city }}</td>
+          <td>
+            <strong>{{ e.sold_seats }} / {{ e.total_seats }}</strong> ({{ e.fill_pct }}%)
+          </td>
+          <td>
+            <form method="POST" action="{{ url_for('api_update_telemetry', event_id=e.event_id) }}" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <select name="status" style="width:130px;padding:7px;">
+                <option value="UPCOMING" {% if e.status == 'UPCOMING' %}selected{% endif %}>UPCOMING</option>
+                <option value="LIVE NOW" {% if e.status == 'LIVE NOW' %}selected{% endif %}>LIVE NOW</option>
+                <option value="COMPLETED" {% if e.status == 'COMPLETED' %}selected{% endif %}>COMPLETED</option>
+              </select>
+              <input type="text" name="live_score" value="{{ e.live_score }}" style="width:220px;padding:7px;" />
+              <button type="submit" class="btn btn-secondary btn-sm">Push Update</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
