@@ -9,7 +9,7 @@
       <span class="badge badge-upcoming">DynamoDB Seat Pool</span>
     </div>
     <h1 style="font-family:'Space Grotesk',sans-serif;font-size:1.75rem;">Upcoming &amp; Live Sports Events</h1>
-    <p class="muted" style="font-size:0.92rem;">Select any fixture below to reserve seats and receive an instant QR Pass via Amazon SNS.</p>
+    <p class="muted" style="font-size:0.92rem;">Pick your sport below, preview the stadium, reserve seats, and receive an instant QR Pass.</p>
   </div>
 
   <form method="GET" action="{{ url_for('events') }}" style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -28,42 +28,52 @@
 <div class="grid-3" style="margin-bottom:28px;">
   {% for evt in events %}
   <article class="card event-card">
-    <div>
-      <div class="event-top">
-        <span class="sport-tag">{{ evt.sport }}</span>
+    <div class="event-photo-wrap">
+      <img
+        class="event-photo"
+        src="{{ url_for('static', filename=sport_image_filename(evt.sport)) }}"
+        alt="{{ evt.sport }} — {{ evt.title }}"
+        loading="lazy"
+      />
+      <div class="event-photo-overlay">
+        <span class="sport-pill-photo">{{ evt.sport }}</span>
         {% if evt.status == 'LIVE NOW' %}
-          <span class="badge badge-live"><span class="pulse-dot"></span> LIVE NOW</span>
+          <span class="badge badge-live" style="background:rgba(7,11,18,0.82);backdrop-filter:blur(8px);"><span class="pulse-dot"></span> LIVE NOW</span>
         {% else %}
-          <span class="badge badge-upcoming">{{ evt.status }}</span>
+          <span class="badge badge-upcoming" style="background:rgba(7,11,18,0.82);backdrop-filter:blur(8px);">{{ evt.status }}</span>
         {% endif %}
-      </div>
-
-      <h2 class="event-title">{{ evt.title }}</h2>
-      <p class="muted" style="font-size:0.84rem;margin-bottom:10px;">
-        {{ evt.venue }}, {{ evt.city }}<br />
-        {{ evt.event_date }} • {{ evt.event_time }}
-      </p>
-
-      <div class="live-banner" id="score-{{ evt.event_id }}">
-        {{ evt.live_score }}
       </div>
     </div>
 
-    <div>
-      <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:4px;">
-        <span id="seats-{{ evt.event_id }}" class="muted">{{ evt.available_seats }} / {{ evt.total_seats }} seats left</span>
-        <strong style="color:var(--lime);">From ₹{{ evt.min_price }}</strong>
-      </div>
-      <div class="progress-track">
-        <div id="fill-{{ evt.event_id }}" class="progress-fill" style="width: {{ evt.fill_pct }}%;"></div>
+    <div class="event-body">
+      <div>
+        <h2 class="event-title">{{ evt.title }}</h2>
+        <p class="muted" style="font-size:0.84rem;margin-bottom:10px;">
+          {{ evt.venue }}, {{ evt.city }}<br />
+          {{ evt.event_date }} • {{ evt.event_time }}
+        </p>
+
+        <div class="live-banner" id="score-{{ evt.event_id }}">
+          {{ evt.live_score }}
+        </div>
       </div>
 
-      <div style="margin-top:14px;">
-        {% if evt.available_seats > 0 %}
-          <a href="{{ url_for('book_event', event_id=evt.event_id) }}" class="btn btn-primary btn-block">Book Tickets →</a>
-        {% else %}
-          <button class="btn btn-secondary btn-block" disabled>Sold Out</button>
-        {% endif %}
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:4px;">
+          <span id="seats-{{ evt.event_id }}" class="muted">{{ evt.available_seats }} / {{ evt.total_seats }} seats left</span>
+          <strong style="color:var(--lime);">From ₹{{ evt.min_price }}</strong>
+        </div>
+        <div class="progress-track">
+          <div id="fill-{{ evt.event_id }}" class="progress-fill" style="width: {{ evt.fill_pct }}%;"></div>
+        </div>
+
+        <div style="margin-top:14px;">
+          {% if evt.available_seats > 0 %}
+            <a href="{{ url_for('book_event', event_id=evt.event_id) }}" class="btn btn-primary btn-block">Book {{ evt.sport }} Tickets →</a>
+          {% else %}
+            <button class="btn btn-secondary btn-block" disabled>Sold Out</button>
+          {% endif %}
+        </div>
       </div>
     </div>
   </article>
