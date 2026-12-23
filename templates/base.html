@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}SportSphere — Cloud Sports Event &amp; Ticketing{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="{{ url_for('index') }}">
+        <span class="brand-mark">SS</span>
+        <span>
+          SportSphere
+          <span class="brand-sub">AWS EC2 • DynamoDB • SNS</span>
+        </span>
+      </a>
+
+      {% if g.user %}
+      <nav class="nav-links">
+        <a class="nav-link {% if request.endpoint in ('events', 'book_event') %}active{% endif %}" href="{{ url_for('events') }}">Events &amp; Tickets</a>
+        <a class="nav-link {% if request.endpoint in ('my_tickets', 'ticket_pass') %}active{% endif %}" href="{{ url_for('my_tickets') }}">My Tickets</a>
+        {% if g.user.role in ('organizer', 'admin') %}
+        <a class="nav-link {% if request.endpoint == 'organizer_dashboard' %}active{% endif %}" href="{{ url_for('organizer_dashboard') }}">Organizer Studio</a>
+        {% endif %}
+        {% if g.user.role == 'admin' %}
+        <a class="nav-link {% if request.endpoint == 'admin_dashboard' %}active{% endif %}" href="{{ url_for('admin_dashboard') }}">Admin Console</a>
+        {% endif %}
+      </nav>
+
+      <div class="nav-user">
+        <span class="role-pill">{{ g.user.role }}</span>
+        <span class="muted" style="font-size:0.85rem;">{{ g.user.name.split(' ')[0] }}</span>
+        <a href="{{ url_for('logout') }}" class="btn btn-secondary btn-sm">Sign Out</a>
+      </div>
+      {% else %}
+      <div class="nav-user">
+        <span class="badge badge-upcoming">Cloud Portal • Login Required</span>
+      </div>
+      {% endif %}
+    </div>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack">
+          {% for category, msg in messages %}
+            <div class="flash {{ category }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="cloud-footer">
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <span><strong>SportSphere</strong> — Cloud-Based Sports Event Management &amp; Ticketing Platform</span>
+      <span class="mono">Backend: {{ g.cloud_status.mode }} • Region: {{ g.cloud_status.region }}</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
