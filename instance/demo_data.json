@@ -1,0 +1,318 @@
+{
+  "users": [
+    {
+      "user_id": "usr_attendee_01",
+      "name": "Alex Rivera",
+      "email": "alex@sportsphere.io",
+      "phone": "+91 98765 43210",
+      "password_hash": "scrypt:32768:8:1$loBWudgiCPzzkCPK$41e40c1fde1e99f2f40c5ee35f072149173d7fe8a31938ed061847f186d9a734349554ebe9fe7cefef6e75fae282caac24d603d730e6044399c96800ef9c1cbf",
+      "role": "attendee",
+      "active": true,
+      "created_at": "2026-12-23 16:17:43 UTC"
+    },
+    {
+      "user_id": "usr_organizer_01",
+      "name": "Maya Lin",
+      "email": "maya@sportsphere.io",
+      "phone": "+91 98765 43211",
+      "password_hash": "scrypt:32768:8:1$MNxFlwndIjV6iBCu$b93af6c5c2f80abcae6bbff46df55c84316e51ec252504dc24b1964abde8fefd515c456c522a0955eacfcc80f1a419e0d50a38abf78bf3790fc6d10fca808aa1",
+      "role": "organizer",
+      "active": true,
+      "created_at": "2026-12-23 16:17:43 UTC"
+    },
+    {
+      "user_id": "usr_admin_01",
+      "name": "Arjun Mehta (Admin)",
+      "email": "admin@sportsphere.io",
+      "phone": "+91 98765 43212",
+      "password_hash": "scrypt:32768:8:1$YjXEi41Vu2r7VqVu$ce0447b642ab28a190ca59a874264248a3846eb07dbfc93f8e71c84c263ba203116871caea1e7a9260246fe2eefee19a58d5cfcfe13d3deddea02700f027eae2",
+      "role": "admin",
+      "active": true,
+      "created_at": "2026-12-23 16:17:43 UTC"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "evt_101",
+      "title": "Premier T20 Clash: Titan Strikers vs Royal Falcons",
+      "sport": "Cricket",
+      "venue": "M. Chinnaswamy Arena",
+      "city": "Bengaluru",
+      "event_date": "2026-12-26",
+      "event_time": "19:30 IST",
+      "organizer_id": "usr_organizer_01",
+      "organizer_name": "Maya Lin",
+      "status": "LIVE NOW",
+      "approved": true,
+      "live_score": "TITANS 164/3 (16.2 ov) \u2022 Chasing 189",
+      "description": "Floodlit T20 franchise thriller featuring instant QR entry gates, live over-by-over telemetry, and VIP pavilion hospitality.",
+      "tiers": [
+        {
+          "id": "vip",
+          "name": "VIP Pavilion Box",
+          "price": 2499,
+          "total": 80,
+          "available": 18
+        },
+        {
+          "id": "premium",
+          "name": "Premium Lower Stand",
+          "price": 1199,
+          "total": 250,
+          "available": 74
+        },
+        {
+          "id": "general",
+          "name": "General East Gallery",
+          "price": 499,
+          "total": 600,
+          "available": 212
+        }
+      ],
+      "created_at": "2026-12-23 16:17:43 UTC"
+    },
+    {
+      "event_id": "evt_102",
+      "title": "Super League Derby: Bengaluru FC vs Mumbai Islanders",
+      "sport": "Football",
+      "venue": "Sree Kanteerava Stadium",
+      "city": "Bengaluru",
+      "event_date": "2026-12-28",
+      "event_time": "20:00 IST",
+      "organizer_id": "usr_organizer_01",
+      "organizer_name": "Maya Lin",
+      "status": "UPCOMING",
+      "approved": true,
+      "live_score": "Gates open 18:00 IST \u2022 Kickoff 20:00",
+      "description": "High-voltage under-the-lights football derby with West Stand ultra zone, pitchside dugout seats, and SNS gate alerts.",
+      "tiers": [
+        {
+          "id": "vip",
+          "name": "Pitchside Dugout VIP",
+          "price": 1999,
+          "total": 60,
+          "available": 22
+        },
+        {
+          "id": "premium",
+          "name": "West Stand Covered",
+          "price": 899,
+          "total": 300,
+          "available": 145
+        },
+        {
+          "id": "general",
+          "name": "North Fan Zone",
+          "price": 399,
+          "total": 500,
+          "available": 310
+        }
+      ],
+      "created_at": "2026-12-23 16:17:43 UTC"
+    },
+    {
+      "event_id": "evt_103",
+      "title": "Pro Hoops Invitational Finals: Apex vs Phoenix",
+      "sport": "Basketball",
+      "venue": "Indira Gandhi Indoor Arena",
+      "city": "New Delhi",
+      "event_date": "2026-12-30",
+      "event_time": "18:30 IST",
+      "organizer_id": "usr_organizer_01",
+      "organizer_name": "Maya Lin",
+      "status": "LIVE NOW",
+      "approved": true,
+      "live_score": "Q3 04:18 \u2022 APEX 74 - 71 PHX",
+      "description": "Championship hardwood showdown with courtside baseline seats, live shot-clock telemetry, and digital pass scanning.",
+      "tiers": [
+        {
+          "id": "vip",
+          "name": "Courtside Baseline",
+          "price": 2299,
+          "total": 40,
+          "available": 9
+        },
+        {
+          "id": "premium",
+          "name": "Club Level Tier 1",
+          "price": 999,
+          "total": 180,
+          "available": 63
+        },
+        {
+          "id": "general",
+          "name": "Upper Bowl",
+          "price": 449,
+          "total": 400,
+          "available": 198
+        }
+      ],
+      "created_at": "2026-12-23 16:17:43 UTC"
+    },
+    {
+      "event_id": "evt_104",
+      "title": "National Badminton Open \u2014 Semifinals & Finals",
+      "sport": "Badminton",
+      "venue": "Gachibowli Indoor Stadium",
+      "city": "Hyderabad",
+      "event_date": "2027-01-04",
+      "event_time": "17:00 IST",
+      "organizer_id": "usr_organizer_01",
+      "organizer_name": "Maya Lin",
+      "status": "UPCOMING",
+      "approved": true,
+      "live_score": "Order of Play published via SNS",
+      "description": "BWF-standard indoor badminton tournament featuring Men's & Women's Singles finals with real-time court assignments.",
+      "tiers": [
+        {
+          "id": "vip",
+          "name": "Player Lounge & Front Row",
+          "price": 1599,
+          "total": 50,
+          "available": 31
+        },
+        {
+          "id": "premium",
+          "name": "Center Court Tier",
+          "price": 749,
+          "total": 200,
+          "available": 112
+        },
+        {
+          "id": "general",
+          "name": "Gallery Seating",
+          "price": 299,
+          "total": 350,
+          "available": 240
+        }
+      ],
+      "created_at": "2026-12-23 16:17:43 UTC"
+    },
+    {
+      "event_id": "evt_105",
+      "title": "Grand Slam ATP Exhibition: Night Under Lights",
+      "sport": "Tennis",
+      "venue": "DLTA R.K. Khanna Complex",
+      "city": "New Delhi",
+      "event_date": "2027-01-09",
+      "event_time": "19:00 IST",
+      "organizer_id": "usr_organizer_01",
+      "organizer_name": "Maya Lin",
+      "status": "UPCOMING",
+      "approved": true,
+      "live_score": "Center Court \u2022 Hard Surface",
+      "description": "Invitational singles & mixed doubles showcase with baseline box seating and automated weather/delay SNS alerts.",
+      "tiers": [
+        {
+          "id": "vip",
+          "name": "Baseline Box",
+          "price": 2799,
+          "total": 45,
+          "available": 14
+        },
+        {
+          "id": "premium",
+          "name": "East Mezzanine",
+          "price": 1299,
+          "total": 160,
+          "available": 88
+        },
+        {
+          "id": "general",
+          "name": "South Bowl",
+          "price": 599,
+          "total": 300,
+          "available": 205
+        }
+      ],
+      "created_at": "2026-12-23 16:17:43 UTC"
+    },
+    {
+      "event_id": "evt_106",
+      "title": "Coastal City Half Marathon & Track Gala",
+      "sport": "Athletics",
+      "venue": "Marina Waterfront Track",
+      "city": "Chennai",
+      "event_date": "2027-01-14",
+      "event_time": "06:00 IST",
+      "organizer_id": "usr_organizer_01",
+      "organizer_name": "Maya Lin",
+      "status": "UPCOMING",
+      "approved": true,
+      "live_score": "RFID Timing & Live Pace Feed Ready",
+      "description": "Spectator grandstand passes + 10K/21K athlete timing access with live split telemetry and SNS hydration-zone alerts.",
+      "tiers": [
+        {
+          "id": "vip",
+          "name": "Finish Line Hospitality",
+          "price": 1499,
+          "total": 70,
+          "available": 42
+        },
+        {
+          "id": "premium",
+          "name": "Grandstand Covered",
+          "price": 699,
+          "total": 220,
+          "available": 150
+        },
+        {
+          "id": "general",
+          "name": "Trackside Fan Pass",
+          "price": 249,
+          "total": 500,
+          "available": 390
+        }
+      ],
+      "created_at": "2026-12-23 16:17:43 UTC"
+    }
+  ],
+  "bookings": [
+    {
+      "booking_id": "bkg_seed_01",
+      "ticket_code": "SS-T20C-9482",
+      "event_id": "evt_101",
+      "event_title": "Premier T20 Clash: Titan Strikers vs Royal Falcons",
+      "event_date": "2026-12-26",
+      "event_time": "19:30 IST",
+      "venue": "M. Chinnaswamy Arena, Bengaluru",
+      "user_id": "usr_attendee_01",
+      "user_name": "Alex Rivera",
+      "user_email": "alex@sportsphere.io",
+      "contact_phone": "+91 98765 43210",
+      "tier_id": "premium",
+      "tier_name": "Premium Lower Stand",
+      "quantity": 2,
+      "unit_price": 1199,
+      "total_amount": 2398,
+      "status": "CONFIRMED",
+      "booked_at": "2026-12-23 16:17:43 UTC"
+    }
+  ],
+  "sns_logs": [
+    {
+      "message_id": "sns-seed01a2b3",
+      "topic_arn": "arn:aws:sns:ap-south-1:123456789012:SportSphere-Event-Alerts",
+      "subject": "[SportSphere] Booking Confirmed \u2022 SS-T20C-9482",
+      "message": "Confirmed 2x Premium Lower Stand tickets for Premier T20 Clash at M. Chinnaswamy Arena.",
+      "target_role": "attendee",
+      "recipient": "alex@sportsphere.io",
+      "event_id": "evt_101",
+      "channel": "EMAIL/SMS",
+      "delivery_status": "SIMULATED_DELIVERED",
+      "timestamp": "2026-12-23 16:17:43 UTC"
+    },
+    {
+      "message_id": "sns-seed04c5d6",
+      "topic_arn": "arn:aws:sns:ap-south-1:123456789012:SportSphere-Event-Alerts",
+      "subject": "[LIVE SCORE] Premier T20 Clash Update",
+      "message": "TITANS 164/3 (16.2 ov). Gate 4 & Gate 7 fast-lane QR scanners active.",
+      "target_role": "attendee",
+      "recipient": "All Event Subscribers",
+      "event_id": "evt_101",
+      "channel": "TOPIC_BROADCAST",
+      "delivery_status": "SIMULATED_DELIVERED",
+      "timestamp": "2026-12-23 16:17:43 UTC"
+    }
+  ]
+}
