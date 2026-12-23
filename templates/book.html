@@ -8,6 +8,11 @@
 
 <div class="grid-2" style="align-items:start;">
   <section class="card">
+    <img
+      class="book-hero-photo"
+      src="{{ url_for('static', filename=sport_image_filename(event.sport)) }}"
+      alt="{{ event.sport }} — {{ event.title }}"
+    />
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
       <span class="sport-tag">{{ event.sport }}</span>
       {% if event.status == 'LIVE NOW' %}
