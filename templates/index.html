@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Sign In — SportSphere{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+  <div>
+    <div class="hero-kicker">
+      <span class="pulse-dot"></span>
+      CLOUD TICKETING &amp; LIVE EVENT TELEMETRY
+    </div>
+    <h1 class="hero-title">
+      Sign In First.<br />
+      <span>Book Stadium Seats</span> in Seconds.
+    </h1>
+    <p class="muted" style="max-width:54ch;font-size:1rem;">
+      SportSphere is a Flask-based cloud platform engineered for AWS EC2, Amazon DynamoDB, and Amazon SNS.
+      Log in as an Attendee to book digital QR passes, or enter Organizer &amp; Admin consoles for live event management.
+    </p>
+
+    <div style="margin-top:18px;">
+      <img src="{{ url_for('static', filename='images/sportsphere-hero.svg') }}" alt="SportSphere AWS Cloud Stadium Telemetry" style="width:100%;max-width:560px;height:auto;border-radius:16px;" />
+    </div>
+
+    <div class="flow-steps">
+      <div class="flow-step">
+        <strong>1. Secure Login</strong>
+        <span>Role-based session access for Attendees, Organizers &amp; Admins.</span>
+      </div>
+      <div class="flow-step">
+        <strong>2. Pick Event &amp; Tier</strong>
+        <span>Real-time DynamoDB seat inventory across VIP, Premium &amp; General.</span>
+      </div>
+      <div class="flow-step">
+        <strong>3. Instant QR + SNS</strong>
+        <span>Receive an instant digital E-Ticket &amp; Amazon SNS confirmation alert.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="tab-row">
+      <button type="button" id="tab-login-btn" class="tab-btn {% if active_tab != 'register' %}active{% endif %}" onclick="switchAuthTab('login')">Sign In</button>
+      <button type="button" id="tab-register-btn" class="tab-btn {% if active_tab == 'register' %}active{% endif %}" onclick="switchAuthTab('register')">Create Account</button>
+    </div>
+
+    <form id="panel-login" method="POST" action="{{ url_for('login', next=request.args.get('next')) }}" style="{% if active_tab == 'register' %}display:none;{% endif %}">
+      <div class="form-group">
+        <label for="login-email">Email Address</label>
+        <input id="login-email" type="email" name="email" placeholder="alex@sportsphere.io" required />
+      </div>
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" name="password" placeholder="Enter your password" required />
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Sign In &amp; Open SportSphere</button>
+    </form>
+
+    <form id="panel-register" method="POST" action="{{ url_for('register') }}" style="{% if active_tab != 'register' %}display:none;{% endif %}">
+      <div class="form-group">
+        <label for="reg-name">Full Name</label>
+        <input id="reg-name" type="text" name="name" placeholder="e.g. Rohan Sharma" required />
+      </div>
+      <div class="grid-2" style="gap:10px;">
+        <div class="form-group">
+          <label for="reg-email">Email Address</label>
+          <input id="reg-email" type="email" name="email" placeholder="rohan@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="reg-phone">Mobile (for SNS Alerts)</label>
+          <input id="reg-phone" type="text" name="phone" placeholder="+91 98765 00000" required />
+        </div>
+      </div>
+      <div class="grid-2" style="gap:10px;">
+        <div class="form-group">
+          <label for="reg-role">Account Role</label>
+          <select id="reg-role" name="role">
+            <option value="attendee">Attendee (Book Tickets)</option>
+            <option value="organizer">Event Organizer</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="reg-pw">Password (min 6 chars)</label>
+          <input id="reg-pw" type="password" name="password" minlength="6" placeholder="Create password" required />
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Create Account &amp; Start Booking</button>
+    </form>
+
+    <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+      <div class="muted" style="font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">
+        Instant 1-Tap Demo Access (For Project Evaluation)
+      </div>
+      <div class="demo-grid">
+        <a class="demo-btn" href="{{ url_for('demo_login', role='attendee') }}">
+          Attendee
+          <small>Book Tickets &amp; QR</small>
+        </a>
+        <a class="demo-btn" href="{{ url_for('demo_login', role='organizer') }}">
+          Organizer
+          <small>Create &amp; Live Score</small>
+        </a>
+        <a class="demo-btn" href="{{ url_for('demo_login', role='admin') }}">
+          Admin
+          <small>Cloud &amp; Controls</small>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
